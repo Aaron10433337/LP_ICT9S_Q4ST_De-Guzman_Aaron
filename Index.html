@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+     <style>
+        #unselected{
+            color: #e5e5e5;
+        }
+  
+         
+
+        
+        body{
+            background-color: powderblue;
+        }
+        .card{
+            background-color: rgb(197, 196, 196);
+            border-radius: 50px;
+            width: 350px;
+            height: 400px;
+        }
+        .container {
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        h2{
+            color: black;
+        }
+        .btn-pink{
+            background-color: rgb(69, 127, 235);
+            color: white;
+            border-radius: 20px;
+        }
+
+    </style>
+ 
+</head>
+<body>
+       
+    
+   
+    <br>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="card p-4 shadow">
+
+                    
+           <form onsubmit="authenticate(event)">
+            <br>
+        <h2> Login</h2>
+        <br>
+        <label> User</label>
+        <br>
+        <input type="text" id="user"  placeholder="Enter User" required>
+<br>
+        <br>
+        <label> Password</label>
+        <br>
+        <input type="password" id="pass" placeholder="Enter Password" required>
+        <br><br>
+        <input type="submit" id="LogIn">
+    </form>
+    </div>
+    </div>
+    <script>
+            let attempts = 0;
+            const maxAttempts=3;
+        function authenticate(event){
+            event.preventDefault();
+           
+
+            var sapphire1 = document.getElementById("user").value;
+            var sapphire2 = document.getElementById("pass").value;
+            var button = document.getElementById("LogIn")
+            if(sapphire1 === 'johndoe' && sapphire2 === 'password' ){
+
+                alert("Welcome " + sapphire1 + " !");
+                window.location.href = "index2.html";
+
+            }else {
+
+                attempts++;
+
+               
+
+                if (attempts >= maxAttempts) {
+                    alert("Too many failed attempts. Access blocked");
+                    button.disabled = true
+                } else {
+
+                    alert("Incorrect user and/or password. Attempts left: " + (maxAttempts - attempts));
+                }
+            
+            }
+
+        }
+  
+</script>
+</body>
+
+</html>
